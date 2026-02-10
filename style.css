@@ -1,0 +1,569 @@
+/* ============================================================
+   BLOCK BLAST — style.css
+   Neon-Arcade aesthetic: dark background, glowing blocks,
+   Orbitron font, neon accents.
+   ============================================================ */
+
+/* ── CSS Variables ───────────────────────────────────────── */
+:root {
+  --bg:         #0a0a12;
+  --surface:    #12121e;
+  --surface2:   #1a1a2e;
+  --border:     #2a2a44;
+  --text:       #e0e0ff;
+  --text-dim:   #7070a0;
+  --accent:     #7c3aed;
+  --accent2:    #06b6d4;
+  --glow:       0 0 12px rgba(124,58,237,0.7);
+  --glow2:      0 0 12px rgba(6,182,212,0.7);
+
+  /* Block palette (neon) */
+  --c1: #f43f5e;   /* Rose */
+  --c2: #f97316;   /* Orange */
+  --c3: #eab308;   /* Yellow */
+  --c4: #22c55e;   /* Green */
+  --c5: #06b6d4;   /* Cyan */
+  --c6: #6366f1;   /* Indigo */
+  --c7: #ec4899;   /* Pink */
+  --c8: #a78bfa;   /* Violet */
+
+  /* Layout */
+  --cell: 40px;
+  --gap:  3px;
+  --radius: 6px;
+}
+
+/* Light theme overrides */
+body.light {
+  --bg:       #f0f0ff;
+  --surface:  #ffffff;
+  --surface2: #e8e8f8;
+  --border:   #c0c0e0;
+  --text:     #1a1a3e;
+  --text-dim: #6060a0;
+  --glow:     0 0 12px rgba(124,58,237,0.3);
+  --glow2:    0 0 12px rgba(6,182,212,0.3);
+}
+
+/* ── Reset & Base ────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { font-size: 16px; }
+
+body {
+  font-family: 'Orbitron', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow-x: hidden;
+  transition: background 0.3s, color 0.3s;
+  /* Subtle grid background texture */
+  background-image:
+    linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 40px 40px;
+  background-attachment: fixed;
+}
+
+/* ── Header ──────────────────────────────────────────────── */
+header {
+  width: 100%;
+  max-width: 700px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px 8px;
+  flex-shrink: 0;
+}
+
+.logo {
+  display: flex;
+  gap: 2px;
+  align-items: center;
+  font-weight: 900;
+  font-size: clamp(1rem, 4vw, 1.5rem);
+  letter-spacing: 2px;
+  user-select: none;
+}
+
+.logo-block {
+  display: inline-flex;
+  width: 1.4em;
+  height: 1.4em;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  font-size: inherit;
+  font-weight: 900;
+  animation: logoFloat 3s ease-in-out infinite;
+}
+
+.logo-sep { width: 8px; }
+
+/* Each logo letter gets a block color */
+.b1  { background: var(--c1); color: #fff; animation-delay: 0s; }
+.b2  { background: var(--c2); color: #fff; animation-delay: 0.1s; }
+.b3  { background: var(--c3); color: #000; animation-delay: 0.2s; }
+.b4  { background: var(--c4); color: #fff; animation-delay: 0.3s; }
+.b5  { background: var(--c5); color: #fff; animation-delay: 0.4s; }
+.b6  { background: var(--c6); color: #fff; animation-delay: 0.5s; }
+.b7  { background: var(--c7); color: #fff; animation-delay: 0.6s; }
+.b8  { background: var(--c8); color: #fff; animation-delay: 0.7s; }
+.b9  { background: var(--c1); color: #fff; animation-delay: 0.8s; }
+.b10 { background: var(--c4); color: #fff; animation-delay: 0.9s; }
+
+@keyframes logoFloat {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-3px); }
+}
+
+.header-controls {
+  display: flex;
+  gap: 8px;
+}
+
+.icon-btn {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: 1.2rem;
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+.icon-btn:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  transform: scale(1.1);
+  box-shadow: var(--glow);
+}
+
+/* ── Score Bar ───────────────────────────────────────────── */
+.score-bar {
+  display: flex;
+  gap: 12px;
+  padding: 8px 20px 12px;
+  width: 100%;
+  max-width: 700px;
+}
+
+.score-box {
+  flex: 1;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 8px;
+  text-align: center;
+  transition: all 0.3s;
+}
+
+.score-box.highlight {
+  border-color: var(--accent2);
+  box-shadow: var(--glow2);
+}
+
+.score-label {
+  display: block;
+  font-size: 0.55rem;
+  letter-spacing: 2px;
+  color: var(--text-dim);
+  font-family: 'Share Tech Mono', monospace;
+  margin-bottom: 4px;
+}
+
+.score-value {
+  display: block;
+  font-size: clamp(1rem, 3.5vw, 1.4rem);
+  font-weight: 700;
+  color: var(--text);
+  font-family: 'Orbitron', sans-serif;
+  transition: color 0.2s;
+}
+
+.score-box.highlight .score-value { color: var(--accent2); }
+
+/* Score pop animation */
+.score-pop {
+  animation: scorePop 0.4s ease-out;
+}
+@keyframes scorePop {
+  0%   { transform: scale(1); }
+  50%  { transform: scale(1.3); color: var(--accent2); }
+  100% { transform: scale(1); }
+}
+
+/* ── Main Game Area ──────────────────────────────────────── */
+#gameArea {
+  width: 100%;
+  max-width: 700px;
+  padding: 0 12px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  flex: 1;
+}
+
+/* ── Board ───────────────────────────────────────────────── */
+#boardWrapper {
+  position: relative;
+}
+
+#board {
+  display: grid;
+  /* JS sets grid-template-columns dynamically */
+  gap: var(--gap);
+  padding: var(--gap);
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 0 0 1px var(--surface2),
+              inset 0 0 30px rgba(0,0,0,0.3);
+  position: relative;
+  user-select: none;
+  touch-action: none;
+}
+
+/* Individual grid cells */
+.cell {
+  width: var(--cell);
+  height: var(--cell);
+  background: var(--surface2);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  position: relative;
+  transition: background 0.1s, transform 0.1s, box-shadow 0.1s;
+  overflow: hidden;
+}
+
+/* Filled cell */
+.cell.filled {
+  border-color: transparent;
+}
+
+/* Subtle inner highlight on filled cells */
+.cell.filled::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(135deg, rgba(255,255,255,0.25) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+/* Hover highlight for valid drop */
+.cell.highlight-valid {
+  background: rgba(6, 182, 212, 0.25) !important;
+  border-color: var(--accent2) !important;
+  box-shadow: 0 0 8px rgba(6,182,212,0.5);
+  transform: scale(0.95);
+}
+
+/* Hover highlight for invalid drop */
+.cell.highlight-invalid {
+  background: rgba(244, 63, 94, 0.25) !important;
+  border-color: var(--c1) !important;
+  box-shadow: 0 0 8px rgba(244,63,94,0.5);
+}
+
+/* Row/column clear flash */
+.cell.clearing {
+  animation: clearFlash 0.5s ease-out forwards;
+}
+
+@keyframes clearFlash {
+  0%   { transform: scale(1);   filter: brightness(1);   opacity: 1; }
+  30%  { transform: scale(1.15); filter: brightness(2.5); opacity: 1; }
+  70%  { transform: scale(0.9);  filter: brightness(1.5); opacity: 0.6; }
+  100% { transform: scale(0);    filter: brightness(1);   opacity: 0; }
+}
+
+/* ── Piece Tray ──────────────────────────────────────────── */
+#pieceTray {
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.tray-label {
+  font-size: 0.6rem;
+  letter-spacing: 3px;
+  color: var(--text-dim);
+  font-family: 'Share Tech Mono', monospace;
+}
+
+.pieces-row {
+  display: flex;
+  gap: 24px;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+/* Each draggable piece wrapper */
+.piece-wrapper {
+  cursor: grab;
+  position: relative;
+  touch-action: none;
+  user-select: none;
+  transition: transform 0.15s, filter 0.15s;
+  flex-shrink: 0;
+}
+
+.piece-wrapper:hover {
+  transform: scale(1.08) translateY(-3px);
+  filter: brightness(1.1);
+}
+
+.piece-wrapper.dragging {
+  cursor: grabbing;
+  opacity: 0.3;
+  transform: scale(0.9);
+}
+
+.piece-wrapper.used {
+  opacity: 0.2;
+  pointer-events: none;
+  filter: grayscale(0.8);
+}
+
+/* The mini-grid showing the piece shape */
+.piece-grid {
+  display: grid;
+  gap: 3px;
+  pointer-events: none;
+}
+
+.piece-cell {
+  width: 26px;
+  height: 26px;
+  border-radius: 5px;
+  border: 1px solid rgba(255,255,255,0.15);
+  position: relative;
+  overflow: hidden;
+}
+
+.piece-cell.filled {
+  border-color: transparent;
+}
+
+.piece-cell.filled::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(135deg, rgba(255,255,255,0.3) 0%, transparent 60%);
+}
+
+.piece-cell.empty {
+  background: transparent !important;
+  border-color: transparent !important;
+}
+
+/* ── Ghost / Drag Clone ──────────────────────────────────── */
+#dragGhost {
+  position: fixed;
+  pointer-events: none;
+  z-index: 1000;
+  opacity: 0.85;
+  transform-origin: top-left;
+  display: none;
+}
+
+#dragGhost .piece-grid {
+  gap: var(--gap);
+}
+
+#dragGhost .piece-cell {
+  width: var(--cell);
+  height: var(--cell);
+  border-radius: var(--radius);
+}
+
+/* ── Overlay ─────────────────────────────────────────────── */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.75);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 500;
+  transition: opacity 0.3s;
+}
+
+.overlay.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.overlay-box {
+  background: var(--surface);
+  border: 2px solid var(--accent);
+  border-radius: 20px;
+  padding: 40px 48px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  box-shadow: var(--glow), 0 20px 60px rgba(0,0,0,0.5);
+  animation: overlayPop 0.4s cubic-bezier(0.34,1.56,0.64,1);
+}
+
+@keyframes overlayPop {
+  from { transform: scale(0.6); opacity: 0; }
+  to   { transform: scale(1);   opacity: 1; }
+}
+
+.overlay-title {
+  font-size: clamp(1.8rem, 8vw, 3rem);
+  font-weight: 900;
+  letter-spacing: 4px;
+  background: linear-gradient(135deg, var(--c1), var(--c7));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.overlay-score-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.overlay-score-label {
+  font-size: 0.6rem;
+  letter-spacing: 3px;
+  color: var(--text-dim);
+  font-family: 'Share Tech Mono', monospace;
+}
+
+.overlay-score-value {
+  font-size: 2.5rem;
+  font-weight: 900;
+  color: var(--accent2);
+  text-shadow: var(--glow2);
+}
+
+.new-high {
+  font-size: 0.85rem;
+  letter-spacing: 2px;
+  color: var(--c3);
+  text-shadow: 0 0 12px var(--c3);
+  font-weight: 700;
+  animation: pulse 1s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.7; transform: scale(1.05); }
+}
+
+.new-high.hidden { display: none; }
+
+.play-btn {
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: 3px;
+  padding: 14px 40px;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: var(--glow);
+}
+
+.play-btn:hover {
+  transform: translateY(-2px) scale(1.04);
+  box-shadow: 0 0 24px rgba(124,58,237,0.9);
+}
+
+.play-btn:active {
+  transform: scale(0.97);
+}
+
+/* ── FX Container (floating score text) ─────────────────── */
+#fxContainer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 400;
+  overflow: hidden;
+}
+
+.fx-text {
+  position: absolute;
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 900;
+  font-size: 1.4rem;
+  letter-spacing: 2px;
+  pointer-events: none;
+  animation: fxFloat 1.2s ease-out forwards;
+}
+
+@keyframes fxFloat {
+  0%   { opacity: 1;   transform: translateY(0)   scale(1); }
+  20%  { opacity: 1;   transform: translateY(-10px) scale(1.2); }
+  100% { opacity: 0;   transform: translateY(-70px) scale(0.8); }
+}
+
+/* ── Color utility classes ───────────────────────────────── */
+.color-0  { background-color: var(--c1); }
+.color-1  { background-color: var(--c2); }
+.color-2  { background-color: var(--c3); }
+.color-3  { background-color: var(--c4); }
+.color-4  { background-color: var(--c5); }
+.color-5  { background-color: var(--c6); }
+.color-6  { background-color: var(--c7); }
+.color-7  { background-color: var(--c8); }
+
+/* ── Responsive ──────────────────────────────────────────── */
+@media (max-width: 480px) {
+  :root {
+    --cell: 32px;
+    --gap:  2px;
+    --radius: 5px;
+  }
+
+  .piece-cell {
+    width: 22px;
+    height: 22px;
+  }
+
+  .overlay-box {
+    padding: 28px 24px;
+    margin: 20px;
+  }
+}
+
+@media (max-width: 360px) {
+  :root {
+    --cell: 28px;
+    --gap:  2px;
+  }
+  .piece-cell { width: 18px; height: 18px; }
+}
+
+/* ── Scrollbar ───────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }

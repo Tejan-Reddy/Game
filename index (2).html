@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Block Blast</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+</head>
+<body class="dark">
+
+  <!-- Header -->
+  <header>
+    <div class="logo">
+      <span class="logo-block b1">B</span>
+      <span class="logo-block b2">L</span>
+      <span class="logo-block b3">O</span>
+      <span class="logo-block b4">C</span>
+      <span class="logo-block b5">K</span>
+      <span class="logo-sep"> </span>
+      <span class="logo-block b6">B</span>
+      <span class="logo-block b7">L</span>
+      <span class="logo-block b8">A</span>
+      <span class="logo-block b9">S</span>
+      <span class="logo-block b10">T</span>
+    </div>
+    <div class="header-controls">
+      <button id="themeToggle" class="icon-btn" title="Toggle Theme">🌙</button>
+      <button id="soundToggle" class="icon-btn" title="Toggle Sound">🔊</button>
+      <button id="restartBtn" class="icon-btn" title="Restart">↺</button>
+    </div>
+  </header>
+
+  <!-- Score Bar -->
+  <div class="score-bar">
+    <div class="score-box">
+      <span class="score-label">SCORE</span>
+      <span class="score-value" id="score">0</span>
+    </div>
+    <div class="score-box highlight">
+      <span class="score-label">BEST</span>
+      <span class="score-value" id="highScore">0</span>
+    </div>
+    <div class="score-box">
+      <span class="score-label">LEVEL</span>
+      <span class="score-value" id="level">1</span>
+    </div>
+  </div>
+
+  <!-- Main Game Area -->
+  <main id="gameArea">
+    <!-- Game Board -->
+    <div id="boardWrapper">
+      <div id="board"></div>
+    </div>
+
+    <!-- Piece Tray -->
+    <div id="pieceTray">
+      <div class="tray-label">NEXT PIECES</div>
+      <div id="pieces" class="pieces-row"></div>
+    </div>
+  </main>
+
+  <!-- Overlay: Game Over -->
+  <div id="gameOverlay" class="overlay hidden">
+    <div class="overlay-box">
+      <div class="overlay-title">GAME OVER</div>
+      <div class="overlay-score-wrap">
+        <div class="overlay-score-label">FINAL SCORE</div>
+        <div class="overlay-score-value" id="finalScore">0</div>
+      </div>
+      <div class="overlay-score-wrap">
+        <div class="overlay-score-label">BEST</div>
+        <div class="overlay-score-value" id="finalBest">0</div>
+      </div>
+      <div id="newHighScoreMsg" class="new-high hidden">🏆 NEW HIGH SCORE!</div>
+      <button id="playAgainBtn" class="play-btn">PLAY AGAIN</button>
+    </div>
+  </div>
+
+  <!-- Floating clear FX container -->
+  <div id="fxContainer"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
